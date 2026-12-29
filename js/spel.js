@@ -584,7 +584,7 @@ const clock=new THREE.Clock(),look=new THREE.Vector3(),cam=new THREE.Vector3();
  if(down[' ']&&cd<=0&&!gar)fire();
  if(go||turn||down[' '])started=true;
  if(klar){v=0;elsa.position.y=Math.abs(Math.sin(t*6))*.5}else if(started)st.tid+=d;
- ropT-=d;if(started&&!klar&&ropT<0){ropa(nästaRop());ropT=rnd(25,35)}
+ ropT-=d;if(started&&!klar&&ropT<0){ropa(nästaRop());ropT=rnd(45,60)}
  for(const k of kok){k.k.position.y=1.2+Math.abs(Math.sin(t*4))*.9;k.k.rotation.x=t*8;k.cool-=d;const nara=p.distanceTo(k.g.position)<14;if(nara&&!k.hort){martin();ropT=Math.max(ropT,8);tell('Martin: Man vet aldrig när man behöver några shyssta pannkakor!')}k.hort=nara;if(k.cool<0&&p.distanceTo(k.g.position)<5){k.cool=20;const fore=hp;hp=Math.min(maxHp()+20,hp+20);tell('Martin: Varsågod, en pannkaka! Plus 20 liv!');if(hp>fore){ropT=Math.max(ropT,10);tacka()}}}
  if(!klar&&!mon.some(m=>m.boss)&&p.distanceTo(bur.position)<5)vinn();
  const home=Math.hypot(p.x+12,p.z-2)<5.5;
