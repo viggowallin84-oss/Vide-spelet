@@ -94,13 +94,12 @@ const van=new THREE.Group();S.add(van);let wheels=[];let importedVan=null;
 function build(){van.clear();wheels=[];const y=0xffcc18;prop=null;
  if(importedVan){
   const car=importedVan.clone(true);
-  // Blender-modellen har X=bredd, Y=längd och Z=höjd.
-  // Vrid fronten mot spelets -Z och skala i modellens lokala axlar:
-  // efter rotation motsvarar lokal Y spelets Z och lokal Z spelets Y.
-  car.rotation.set(Math.PI/2,0,0);
+  // GLTFLoader har redan konverterat Blender Z-up till Three.js Y-up.
+  // Därför ska modellen INTE roteras här: X=bredd, Y=höjd, Z=längd.
+  car.rotation.set(0,0,0);
   car.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(car),size=bounds.getSize(new THREE.Vector3());
-  if(size.x>0&&size.y>0&&size.z>0)car.scale.set(2.9/size.x,4.7/size.z,2.65/size.y);
+  if(size.x>0&&size.y>0&&size.z>0)car.scale.set(2.9/size.x,2.65/size.y,4.7/size.z);
   car.updateMatrixWorld(true);
   const fitted=new THREE.Box3().setFromObject(car);
   car.position.y-=fitted.min.y;
