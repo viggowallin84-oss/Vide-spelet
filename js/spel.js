@@ -99,7 +99,7 @@ function build(){van.clear();wheels=[];const y=0xffcc18;prop=null;
   car.rotation.set(0,Math.PI,0);
   car.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(car),size=bounds.getSize(new THREE.Vector3());
-  if(size.x>0&&size.y>0&&size.z>0)car.scale.set(2.9/size.x,2.65/size.y,4.7/size.z);
+  if(size.x>0&&size.y>0&&size.z>0)car.scale.set(3.5/size.x,3.2/size.y,5.6/size.z);
   car.updateMatrixWorld(true);
   const fitted=new THREE.Box3().setFromObject(car);
   car.position.y-=fitted.min.y;
@@ -108,11 +108,11 @@ function build(){van.clear();wheels=[];const y=0xffcc18;prop=null;
   car.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   van.add(car);
   // Vide ska alltid sitta uppe på taket och kunna sikta/skjuta som tidigare.
-  const vide=person(0xe53935,van,0,2.6,.9);
+  const vide=person(0xe53935,van,0,3.15,.9);
   arm=new THREE.Group();arm.position.set(.35,.85,0);vide.add(arm);
   P(cyl(.1,.7),0xe53935,0,.35,0,arm);P(ball(.14),0xf2c29b,0,.75,0,arm);
   // Takmonterad kanon – samma vapenuppgradering som originalbilen.
-  (st.vapen===2||st.vapen>3?[-.35,.35]:[0]).forEach(x=>P(cyl(.12+st.vapen*.04,2),st.vapen>4?0xff3366:0x222233,x,3.1,-.7,van).rotation.x=Math.PI/2);
+  (st.vapen===2||st.vapen>3?[-.35,.35]:[0]).forEach(x=>P(cyl(.12+st.vapen*.04,2),st.vapen>4?0xff3366:0x222233,x,3.7,-.7,van).rotation.x=Math.PI/2);
   return;
  }
  if(st.pontoner){[-2.1,2.1].forEach(x=>{P(cyl(.55,4.6),0xff5a36,x,.75,0,van).rotation.x=Math.PI/2;P(cone(.55,1),0xff5a36,x,.75,-2.8,van).rotation.x=-Math.PI/2});prop=new THREE.Group();prop.position.set(0,1.3,3);van.add(prop);P(box(2,.25,.1),0xdddddd,0,0,0,prop);P(box(.25,2,.1),0xdddddd,0,0,0,prop);P(ball(.25),0x333333,0,0,.1,prop)}
