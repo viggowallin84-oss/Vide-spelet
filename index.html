@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skåpbilsverkstaden</title>
+<meta name="claude:search" content="Ett 3D-strategispel på svenska. Bygg upp en gul skåpbil med motor, hjul, pansar och vapen, skjut tecknade monster, tjäna mynt och ta dig till svårare zoner.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>addEventListener("error",e=>{let d=document.getElementById("fel");if(!d){d=document.createElement("div");d.id="fel";d.style.cssText="position:fixed;left:8px;right:8px;top:40%;z-index:99;background:#fff;color:#900;padding:10px;border-radius:8px;font:14px monospace";document.body.append(d)}d.textContent="Fel: "+e.message+" (rad "+e.lineno+")"})</script>
+<div id="hud" class="p"></div><div id="msg" class="p"></div><div id="shop" class="p"></div>
+<div id="pad"><span><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></span><span><button data-k="ArrowDown">▼</button><button data-k="ArrowUp">▲</button><button data-k=" ">💥</button></span></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/spel.js"></script>
+</body>
+</html>
