@@ -544,7 +544,7 @@ function festa(d,p){if(fest<=0)return;fest-=d;takt-=d;if(takt<0){takt=.21;const 
  kula.position.set(p.x,Math.max(p.y+7,kula.position.y-20*d),p.z-8);kula.rotation.y+=d*3;discoljus.position.copy(kula.position);discoljus.intensity=3;discoljus.color.setHSL(t*1.5%1,1,.55);
  if(fest<=0){kula.visible=false;discoljus.intensity=0;for(const m of mon){if(m.hatt){m.g.remove(m.hatt);m.hatt=null}}}}
 build();van.position.set(0,0,9);
-new THREE.GLTFLoader().load('assets/koffes_monsterskapbil.glb',g=>{
+new THREE.GLTFLoader().load('assets/koffes_monsterskapbil.glb?v=8',g=>{
  importedVan=g.scene;
  build();
  van.position.set(0,0,9);
