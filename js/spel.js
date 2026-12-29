@@ -161,7 +161,7 @@ function fire(){const d=new THREE.Vector3(-Math.sin(a),0,-Math.cos(a));
  const p=P(ball(.2+st.vapen*.08),glow({color:[0xffffff,0xffee55,0xff9933,0xff5522,0xff33aa][st.vapen-1]}),van.position.x+d.x*2,van.position.y+2,van.position.z+d.z*2);
  shots.push({p,d,l:1});smäll(.18,.35,2500);cd=.6-st.eld*.09}
 
-const rop=['Här får ni, dumma monster!','Nu räddar vi Elsa!','Full gas, Koffe!','Pang på dig!','Vi är inte rädda!','Håll ut Elsa, vi kommer!'];let ropT=3;
+const rop=['Här får ni, dumma monster!','Nu räddar vi Elsa!','Full gas, Koffe!','Pang på dig!','Vi är inte rädda!','Håll ut Elsa, vi kommer!'];let ropT=8;
 function prata(x,pitch,rate=1){try{const u=new SpeechSynthesisUtterance(x);u.lang='sv-SE';u.pitch=pitch;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
 const aggRost=new Audio(ASSET.A000);
 function säg(vem,x,pitch,rate){if(vem==='Morbror Martin'&&x.startsWith('Jag behöver')){tell(vem+': '+x,5);try{speechSynthesis.cancel();aggRost.currentTime=0;aggRost.play().catch(()=>{})}catch(e){}return}tell(vem+': '+x,4);try{speechSynthesis.cancel()}catch(e){}prata(x,pitch,rate)}
@@ -584,7 +584,7 @@ const clock=new THREE.Clock(),look=new THREE.Vector3(),cam=new THREE.Vector3();
  if(down[' ']&&cd<=0&&!gar)fire();
  if(go||turn||down[' '])started=true;
  if(klar){v=0;elsa.position.y=Math.abs(Math.sin(t*6))*.5}else if(started)st.tid+=d;
- ropT-=d;if(started&&!klar&&ropT<0){ropa(nästaRop());ropT=rnd(15,22)}
+ ropT-=d;if(started&&!klar&&ropT<0){ropa(nästaRop());ropT=rnd(25,35)}
  for(const k of kok){k.k.position.y=1.2+Math.abs(Math.sin(t*4))*.9;k.k.rotation.x=t*8;k.cool-=d;const nara=p.distanceTo(k.g.position)<14;if(nara&&!k.hort){martin();ropT=Math.max(ropT,8);tell('Martin: Man vet aldrig när man behöver några shyssta pannkakor!')}k.hort=nara;if(k.cool<0&&p.distanceTo(k.g.position)<5){k.cool=20;const fore=hp;hp=Math.min(maxHp()+20,hp+20);tell('Martin: Varsågod, en pannkaka! Plus 20 liv!');if(hp>fore){ropT=Math.max(ropT,10);tacka()}}}
  if(!klar&&!mon.some(m=>m.boss)&&p.distanceTo(bur.position)<5)vinn();
  const home=Math.hypot(p.x+12,p.z-2)<5.5;
@@ -607,6 +607,6 @@ const clock=new THREE.Clock(),look=new THREE.Vector3(),cam=new THREE.Vector3();
  if(hp<=0){hp=maxHp();p.set(0,0,9);a=v=0;st.mynt=0;save();tell('Skåpbilen gick sönder och bärgades hem. Alla mynt är borta!',7)}
  cam.set(p.x+Math.sin(a)*11,8+p.y,p.z+Math.cos(a)*11);C.position.lerp(cam,Math.min(1,d*4));look.set(p.x-Math.sin(a)*6,1+p.y,p.z-Math.cos(a)*6);C.lookAt(look);
  sun.position.set(p.x+15,30,p.z+10);sun.target.position.copy(p);
- $('hud').textContent='🪙 '+Math.round(st.mynt)+'\n❤️ '+Math.max(0,Math.ceil(hp))+' / '+maxHp()+'\n📍 '+Z[zAt(p.z)].n+'\n⏱️ '+tidTxt(st.tid);
+ $('hud').innerHTML='<span class="coin-icon" aria-hidden="true"></span> '+Math.round(st.mynt)+'\n❤️ '+Math.max(0,Math.ceil(hp))+' / '+maxHp()+'\n📍 '+Z[zAt(p.z)].n+'\n⏱️ '+tidTxt(st.tid);
  msgT-=d;$('msg').style.display=msgT>0?'block':'none';
  R.render(S,C)})();
