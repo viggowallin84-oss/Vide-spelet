@@ -90,8 +90,24 @@ const lista=()=>topp.length?topp.map((q,i)=>(i+1)+'. '+q.n+' '+tidTxt(q.t)).join
 let started=false,klar=false;
 const maxHp=()=>50+st.pansar*50;
 
-const van=new THREE.Group();S.add(van);let wheels=[];
+const van=new THREE.Group();S.add(van);let wheels=[];let importedVan=null;
 function build(){van.clear();wheels=[];const y=0xffcc18;prop=null;
+ if(importedVan){
+  const car=importedVan.clone(true);
+  car.rotation.set(-Math.PI/2,0,0);
+  car.updateMatrixWorld(true);
+  const bounds=new THREE.Box3().setFromObject(car),size=bounds.getSize(new THREE.Vector3());
+  if(size.x>0&&size.y>0&&size.z>0)car.scale.set(2.9/size.x,2.65/size.y,4.7/size.z);
+  car.updateMatrixWorld(true);
+  const fitted=new THREE.Box3().setFromObject(car);
+  car.position.y-=fitted.min.y;
+  car.position.x-=(fitted.min.x+fitted.max.x)/2;
+  car.position.z-=(fitted.min.z+fitted.max.z)/2;
+  car.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  van.add(car);
+  const vide=person(0xe53935,van,0,2.6,.9);arm=new THREE.Group();arm.position.set(.35,.85,0);vide.add(arm);P(cyl(.1,.7),0xe53935,0,.35,0,arm);P(ball(.14),0xf2c29b,0,.75,0,arm);
+  return;
+ }
  if(st.pontoner){[-2.1,2.1].forEach(x=>{P(cyl(.55,4.6),0xff5a36,x,.75,0,van).rotation.x=Math.PI/2;P(cone(.55,1),0xff5a36,x,.75,-2.8,van).rotation.x=-Math.PI/2});prop=new THREE.Group();prop.position.set(0,1.3,3);van.add(prop);P(box(2,.25,.1),0xdddddd,0,0,0,prop);P(box(.25,2,.1),0xdddddd,0,0,0,prop);P(ball(.25),0x333333,0,0,.1,prop)}
  P(box(2.6,1.8,3.4),y,0,1.7,.5,van);P(box(2.6,1.2,1.3),y,0,1.4,-1.85,van);P(box(2.3,.7,.1),0x8fd8ff,0,2.2,-1.25,van);
  const r=.5+st.hjul*.07;[[-1.45,-1.6],[1.45,-1.6],[-1.45,1.4],[1.45,1.4]].forEach(([x,z])=>{const w=new THREE.Group();w.position.set(x,r,z);van.add(w);P(cyl(r,.5),0x1b1b22,0,0,0,w).rotation.z=Math.PI/2;if(st.berg)for(let k=0;k<6;k++){const u=k*1.047,c=P(cone(.2,.3),0xff2d55,0,Math.cos(u)*(r+.1),Math.sin(u)*(r+.1),w);c.rotation.x=u+Math.PI}P(box(.55,r,.2),st.hjul>3?0xffd700:0xcccccc,0,0,0,w);wheels.push(w)});
@@ -521,6 +537,11 @@ function festa(d,p){if(fest<=0)return;fest-=d;takt-=d;if(takt<0){takt=.21;const 
  kula.position.set(p.x,Math.max(p.y+7,kula.position.y-20*d),p.z-8);kula.rotation.y+=d*3;discoljus.position.copy(kula.position);discoljus.intensity=3;discoljus.color.setHSL(t*1.5%1,1,.55);
  if(fest<=0){kula.visible=false;discoljus.intensity=0;for(const m of mon){if(m.hatt){m.g.remove(m.hatt);m.hatt=null}}}}
 build();van.position.set(0,0,9);
+new THREE.GLTFLoader().load('assets/koffes_monsterskapbil.glb',g=>{
+ importedVan=g.scene;
+ build();
+ van.position.set(0,0,9);
+},undefined,e=>console.error('Kunde inte ladda 3D-bilen:',e));
 // introfilm
 const FILM=[
 ['En mörk kväll ringde telefonen. Elsa var försvunnen!',[14,14,30],[6,9,22],[-6,2,4]],
