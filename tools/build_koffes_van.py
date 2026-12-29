@@ -31,7 +31,7 @@ def cube(name, loc, scale, material, bevel=.04):
         b=o.modifiers.new("Rundade karosskanter","BEVEL"); b.width=bevel; b.segments=4
         o.modifiers.new("Mjuka normala","WEIGHTED_NORMAL")
     o.data.materials.append(material); return o
-def cyl(name, loc, radius, depth, material, rot=(math.pi/2,0,0), vertices=48):
+def cyl(name, loc, radius, depth, material, rot=(0,math.pi/2,0), vertices=48):
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=depth, location=loc, rotation=rot)
     o=bpy.context.object; o.name=name; o.data.materials.append(material)
     for p in o.data.polygons:p.use_smooth=True
@@ -90,7 +90,7 @@ for y in (-1.62,1.48):
 # Små hjulhuskanter som följer hjulens storlek.
 for x in (-1.315,1.315):
     for y in (-1.62,1.48):
-        bpy.ops.mesh.primitive_torus_add(major_radius=.51,minor_radius=.045,major_segments=48,minor_segments=10,location=(x,y,.70),rotation=(math.pi/2,0,0))
+        bpy.ops.mesh.primitive_torus_add(major_radius=.51,minor_radius=.045,major_segments=48,minor_segments=10,location=(x,y,.70),rotation=(0,math.pi/2,0))
         o=bpy.context.object; o.name="Hjulhuslist"; o.data.materials.append(black)
 # Taket är rent – ingen takräcke eller verktygslåda. Lägg till diskreta takdetaljer.
 cube("Taklist vänster",(-1.18,.0,2.61),(.045,3.75,.055),chrome,.02)
