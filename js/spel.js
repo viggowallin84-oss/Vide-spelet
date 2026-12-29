@@ -100,7 +100,7 @@ function build(){van.clear();wheels=[];const y=0xffcc18;prop=null;
   car.rotation.set(Math.PI/2,0,0);
   car.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(car),size=bounds.getSize(new THREE.Vector3());
-  if(size.x>0&&size.y>0&&size.z>0)car.scale.set(2.9/size.x,4.7/size.z,2.65/size.y);
+  if(size.x>0&&size.y>0&&size.z>0)car.scale.set(2.9/size.x,2.65/size.y,4.7/size.z);
   car.updateMatrixWorld(true);
   const fitted=new THREE.Box3().setFromObject(car);
   car.position.y-=fitted.min.y;
