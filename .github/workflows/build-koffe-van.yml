@@ -1,0 +1,28 @@
+name: Build Koffes monster van
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/build_koffe_van.py"
+      - ".github/workflows/build-koffe-van.yml"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Build Blender model and export GLB
+        run: blender --background --factory-startup --python tools/build_koffe_van.py
+      - name: Commit generated model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "assets/models/koffe_monster van.glb" "assets/models/koffe_monster van.blend"
+          git diff --cached --quiet || git commit -m "Build Koffes monster van with Blender"
+          git push
