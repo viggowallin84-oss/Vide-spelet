@@ -9,6 +9,13 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 
+[input]
+drive_forward = { "deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":87)] }
+drive_back = { "deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":83)] }
+steer_left = { "deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":65)] }
+steer_right = { "deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":68)] }
+shoot = { "deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":32)] }
+
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
