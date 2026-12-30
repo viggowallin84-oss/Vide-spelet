@@ -504,19 +504,20 @@ const GX=-50,GZ=-80,sten2f=0x55534d;
  P(cyl(8.8,.35),0x514d45,GX,0,GZ);
  // Bergssidor och grova klippväggar – inga raka tegelväggar eller plant tak.
  [[-8,3,0,3.8,5.5,8],[-7,6,-5,4.8,5.5,4],[-7,6,5,4.8,5.5,4],
-  [0,5,-8,8,5,3.8],[0,5,8,8,5,3.8],[5,2,-5,4,3.5,4],[5,2,5,4,3.5,4],
+  [0,5,-9.5,8,5,3.2],[0,5,9.5,8,5,3.2],
   [-2,10,-3,6,3.5,5],[1,11,3,6,3.5,5],[-5,10,4,4,3,4]].forEach(([x,y,z,sx,sy,sz])=>{
    const rock=P(new THREE.DodecahedronGeometry(1,1),grottSten,GX+x,y,GZ+z);
    rock.scale.set(sx,sy,sz);rock.rotation.set(rnd(-.2,.2),rnd(0,6.28),rnd(-.2,.2));
   });
  // Mörkt djup längst in, synligt genom grottöppningen.
  P(new THREE.SphereGeometry(5.8,12,8),grottMork,GX-5,5,GZ);
- // Stora friliggande stenblock vid öppningen ger en naturlig siluett.
- [[6,2,-6],[6,2,6],[3,7,-7],[3,7,7]].forEach(([x,y,z])=>{
+ // Öppningen hålls helt fri i mitten; stenarna står långt ut på sidorna.
+ [[6,2,-10],[6,2,10],[3,7,-11],[3,7,11]].forEach(([x,y,z])=>{
    const rock=P(new THREE.DodecahedronGeometry(1,1),0x625e55,GX+x,y,GZ+z);
-   rock.scale.set(2.4,3.2,2.8);rock.rotation.set(rnd(-.3,.3),rnd(0,6.28),rnd(-.3,.3));
+   rock.scale.set(2.4,3.2,2.2);rock.rotation.set(rnd(-.3,.3),rnd(0,6.28),rnd(-.3,.3));
   });
- hinder.push([GX-8,GZ,4], [GX+7,GZ-6,2.5], [GX+7,GZ+6,2.5]);
+ // Ingen kollisionsvägg tvärs över grottöppningen.
+ hinder.push([GX-8,GZ,4]);
  sign('ROBINS GROTTA',7,1.2,GX+8.5,5,GZ,Math.PI/2);
 const gljus=new THREE.PointLight(0xffaa55,1.2,18);gljus.position.set(GX,6,GZ);S.add(gljus);
 // Robin på alla fyra, i kalsonger
