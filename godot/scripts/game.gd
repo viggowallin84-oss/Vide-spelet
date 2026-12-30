@@ -278,12 +278,12 @@ func _show_message(text_value: String, seconds: float) -> void:
 	if is_instance_valid(message) and message.text == text_value:
 		message.text = ""
 
-func _add_box(label_text: String, size: Vector3, pos: Vector3, color: Color, roughness: float = 0.85, parent: Node3D = self) -> MeshInstance3D:
+func _add_box(label_text: String, size: Vector3, pos: Vector3, color: Color, roughness: float = 0.85, parent: Node3D = null) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	return _add_mesh(label_text, mesh, pos, color, parent, roughness)
 
-func _add_cylinder(label_text: String, radius: float, height: float, pos: Vector3, color: Color, parent: Node3D = self) -> MeshInstance3D:
+func _add_cylinder(label_text: String, radius: float, height: float, pos: Vector3, color: Color, parent: Node3D = null) -> MeshInstance3D:
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = radius
 	mesh.bottom_radius = radius
@@ -291,7 +291,7 @@ func _add_cylinder(label_text: String, radius: float, height: float, pos: Vector
 	mesh.radial_segments = 20
 	return _add_mesh(label_text, mesh, pos, color, parent)
 
-func _add_sphere(label_text: String, radius: float, pos: Vector3, color: Color, parent: Node3D = self) -> MeshInstance3D:
+func _add_sphere(label_text: String, radius: float, pos: Vector3, color: Color, parent: Node3D = null) -> MeshInstance3D:
 	var mesh := SphereMesh.new()
 	mesh.radius = radius
 	mesh.height = radius * 2.0
@@ -299,7 +299,7 @@ func _add_sphere(label_text: String, radius: float, pos: Vector3, color: Color, 
 	mesh.rings = 12
 	return _add_mesh(label_text, mesh, pos, color, parent)
 
-func _add_cone(label_text: String, radius: float, height: float, pos: Vector3, color: Color, parent: Node3D = self) -> MeshInstance3D:
+func _add_cone(label_text: String, radius: float, height: float, pos: Vector3, color: Color, parent: Node3D = null) -> MeshInstance3D:
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = 0.0
 	mesh.bottom_radius = radius
@@ -322,3 +322,16 @@ func _make_person(label_text: String, shirt: Color, parent: Node3D, pos: Vector3
 	_add_sphere("Öga", 0.07, Vector3(-0.15, 1.47, 0.35), Color("#24364a"), person)
 	_add_sphere("Öga", 0.07, Vector3(0.15, 1.47, 0.35), Color("#24364a"), person)
 	return person
+
+func _add_mesh(label_text: String, mesh: Mesh, pos: Vector3, color: Color, parent: Node3D = null, roughness: float = 0.8) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.name = label_text
+	instance.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = roughness
+	material.metallic = 0.08
+	instance.material_override = material
+	instance.position = pos
+	(parent if parent != null else self).add_child(instance)
+	return instance
