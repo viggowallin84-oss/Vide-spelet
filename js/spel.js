@@ -497,11 +497,27 @@ function eftertexter(){bossMus.pause();setTimeout(()=>{slutMus.currentTime=25;sl
  const k=document.createElement('button');k.textContent='Hoppa över';k.style.cssText='position:absolute;right:12px;bottom:16px';k.onclick=()=>o.remove();o.append(l,k);document.body.append(o);
  const start=performance.now();(function rulla(){if(!o.isConnected)return;const f=(performance.now()-start)/1000/Math.max(30,LANGD_SLUT-25);l.style.transform='translateY('+(innerHeight*.9-f*(innerHeight*.9+l.offsetHeight))+'px)';if(f<1)requestAnimationFrame(rulla);else o.remove()})()}
 // ===== FARBROR ROBINS GROTTA =====
-const GX=-50,GZ=-80,sten2f=0x2a2438;
-P(box(1.5,9,15),sten2f,GX-7,4.5,GZ);[-7,7].forEach(q=>P(box(13,9,1.5),sten2f,GX-.5,4.5,GZ+q));P(box(13,1.5,15.5),sten2f,GX-.5,9.7,GZ);
-for(let i=0;i<14;i++)P(new THREE.DodecahedronGeometry(rnd(1,2.4)),0x6d675f,GX+rnd(-8,5),10.5,GZ+rnd(-7,7));
-[-7,7].forEach(q=>{P(new THREE.DodecahedronGeometry(2.2),0x6d675f,GX+6,1,GZ+q);hinder.push([GX+2,GZ+q,2.5])});hinder.push([GX-8,GZ,4]);
-sign('ROBINS GROTTA',7,1.2,GX+6.2,11,GZ,Math.PI/2);
+const GX=-50,GZ=-80,sten2f=0x55534d;
+ // En naturlig bergsgrotta: ojämna klippblock formar en hög bergsrygg och en mörk öppning.
+ const grottSten=new THREE.MeshStandardMaterial({color:0x55534d,roughness:1,flatShading:true});
+ const grottMork=new THREE.MeshStandardMaterial({color:0x171a1d,roughness:1,flatShading:true});
+ P(cyl(8.8,.35),0x514d45,GX,0,GZ);
+ // Bergssidor och grova klippväggar – inga raka tegelväggar eller plant tak.
+ [[-8,3,0,3.8,5.5,8],[-7,6,-5,4.8,5.5,4],[-7,6,5,4.8,5.5,4],
+  [0,5,-8,8,5,3.8],[0,5,8,8,5,3.8],[5,2,-5,4,3.5,4],[5,2,5,4,3.5,4],
+  [-2,10,-3,6,3.5,5],[1,11,3,6,3.5,5],[-5,10,4,4,3,4]].forEach(([x,y,z,sx,sy,sz])=>{
+   const rock=P(new THREE.DodecahedronGeometry(1,1),grottSten,GX+x,y,GZ+z);
+   rock.scale.set(sx,sy,sz);rock.rotation.set(rnd(-.2,.2),rnd(0,6.28),rnd(-.2,.2));
+  });
+ // Mörkt djup längst in, synligt genom grottöppningen.
+ P(new THREE.SphereGeometry(5.8,12,8),grottMork,GX-5,5,GZ);
+ // Stora friliggande stenblock vid öppningen ger en naturlig siluett.
+ [[6,2,-6],[7,3,0],[6,2,6],[3,7,-7],[3,7,7]].forEach(([x,y,z])=>{
+   const rock=P(new THREE.DodecahedronGeometry(1,1),0x625e55,GX+x,y,GZ+z);
+   rock.scale.set(2.4,3.2,2.8);rock.rotation.set(rnd(-.3,.3),rnd(0,6.28),rnd(-.3,.3));
+  });
+ hinder.push([GX-8,GZ,4], [GX+7,GZ-6,2.5], [GX+7,GZ+6,2.5]);
+ sign('ROBINS GROTTA',7,1.2,GX+8.5,5,GZ,Math.PI/2);
 const gljus=new THREE.PointLight(0xffaa55,1.2,18);gljus.position.set(GX,6,GZ);S.add(gljus);
 // Robin på alla fyra, i kalsonger
 const robin=new THREE.Group();robin.position.set(GX-1,0,GZ);robin.scale.setScalar(1.4);S.add(robin);const hud=0xe8b08a;
