@@ -512,7 +512,7 @@ const GX=-50,GZ=-80,sten2f=0x55534d;
  // Mörkt djup längst in, synligt genom grottöppningen.
  P(new THREE.SphereGeometry(5.8,12,8),grottMork,GX-5,5,GZ);
  // Stora friliggande stenblock vid öppningen ger en naturlig siluett.
- [[6,2,-6],[7,3,0],[6,2,6],[3,7,-7],[3,7,7]].forEach(([x,y,z])=>{
+ [[6,2,-6],[6,2,6],[3,7,-7],[3,7,7]].forEach(([x,y,z])=>{
    const rock=P(new THREE.DodecahedronGeometry(1,1),0x625e55,GX+x,y,GZ+z);
    rock.scale.set(2.4,3.2,2.8);rock.rotation.set(rnd(-.3,.3),rnd(0,6.28),rnd(-.3,.3));
   });
