@@ -510,7 +510,10 @@ const GX=-50,GZ=-80,sten2f=0x55534d;
    rock.scale.set(sx,sy,sz);rock.rotation.set(rnd(-.2,.2),rnd(0,6.28),rnd(-.2,.2));
   });
  // Mörkt djup längst in, synligt genom grottöppningen.
- P(new THREE.SphereGeometry(5.8,12,8),grottMork,GX-5,5,GZ);
+ // Mörk bakvägg längst in i grottan. Ingen omslutande sfär som döljer Robin.
+ P(box(.35,9,13),grottMork,GX-11,4.5,GZ);
+ // Robin står strax innanför öppningen så han syns tydligt utifrån.
+
  // Öppningen hålls helt fri i mitten; stenarna står långt ut på sidorna.
  [[6,2,-10],[6,2,10],[3,7,-11],[3,7,11]].forEach(([x,y,z])=>{
    const rock=P(new THREE.DodecahedronGeometry(1,1),0x625e55,GX+x,y,GZ+z);
@@ -521,7 +524,7 @@ const GX=-50,GZ=-80,sten2f=0x55534d;
  sign('ROBINS GROTTA',7,1.2,GX+8.5,5,GZ,Math.PI/2);
 const gljus=new THREE.PointLight(0xffaa55,1.2,18);gljus.position.set(GX,6,GZ);S.add(gljus);
 // Robin på alla fyra, i kalsonger
-const robin=new THREE.Group();robin.position.set(GX-1,0,GZ);robin.scale.setScalar(1.4);S.add(robin);const hud=0xe8b08a;
+const robin=new THREE.Group();robin.position.set(GX+1.5,0,GZ);robin.scale.setScalar(1.4);S.add(robin);const hud=0xe8b08a;
 P(cyl(.55,1.5),hud,0,1.25,0,robin).rotation.z=Math.PI/2;P(box(.75,1.15,1.2),0x1e5bd8,-.55,1.25,0,robin);for(let i=0;i<5;i++)P(ball(.09),0xffffff,-.75+i*.11,1.55+(i%2)*.2,.62,robin);
 [[.6,.4],[.6,-.4],[-.6,.4],[-.6,-.4]].forEach(([x,z])=>P(cyl(.17,1.1),hud,x,.55,z,robin));
 P(ball(.45),hud,1.25,1.65,0,robin);P(ball(.46),0x5a3a1a,1.18,1.82,0,robin).scale.y=.65;[-.17,.17].forEach(q=>P(ball(.08),0x111111,1.66,1.7,q,robin));
