@@ -123,21 +123,27 @@ func _build_van() -> void:
 	van = Node3D.new()
 	van.name = "Koffes gula monsterbil"
 	add_child(van)
-	_add_box("Gul kaross", Vector3(3.0, 2.0, 4.5), Vector3(0, 1.6, 0), Color("#ffcc18"), 0.12, van)
-	_add_box("Förarhytt", Vector3(2.8, 1.4, 1.7), Vector3(0, 2.8, -1.0), Color("#f5b900"), 0.12, van)
-	_add_box("Vindruta", Vector3(2.35, 0.85, 0.08), Vector3(0, 2.9, -1.88), Color("#8bd6ef"), 0.1, van)
-	_add_box("Stötfångare", Vector3(3.15, 0.28, 0.35), Vector3(0, 0.75, -2.25), Color("#33343a"), 0.05, van)
-	for x in [-1.6, 1.6]:
-		for z in [-1.45, 1.4]:
-			var wheel := _add_cylinder("Monsterdäck", 0.68, 0.48, Vector3(x, 0.7, z), Color("#17191f"), van)
-			wheel.rotation.z = PI / 2.0
-			_add_cylinder("Fälg", 0.32, 0.5, Vector3(x * 1.01, 0.7, z), Color("#c7cbd0"), van).rotation.z = PI / 2.0
-	# Taklucka, kanon och Vide.
-	_add_cylinder("Kanonbas", 0.62, 0.25, Vector3(0, 3.65, 0.1), Color("#41414b"), van)
-	var cannon := _add_cylinder("Takkanon", 0.18, 2.1, Vector3(0, 3.85, -0.8), Color("#252631"), van)
-	cannon.rotation.x = PI / 2.0
+
+	# Använd den riktiga Blender-modellen från originalspelet.
+	var van_scene := load("res://assets/koffes_monsterskapbil.glb") as PackedScene
+	if van_scene != null:
+		var model := van_scene.instantiate()
+		model.name = "Originalmodell - Koffes monsterbil"
+		van.add_child(model)
+		model.position = Vector3.ZERO
+		model.scale = Vector3.ONE
+	else:
+		# Reservmodell om GLB-filen inte kan importeras.
+		_add_box("Gul kaross", Vector3(3.0, 2.0, 4.5), Vector3(0, 1.6, 0), Color("#ffcc18"), 0.12, van)
+		_add_box("Förarhytt", Vector3(2.8, 1.4, 1.7), Vector3(0, 2.8, -1.0), Color("#f5b900"), 0.12, van)
+		_add_box("Vindruta", Vector3(2.35, 0.85, 0.08), Vector3(0, 2.9, -1.88), Color("#8bd6ef"), 0.1, van)
+		for x in [-1.6, 1.6]:
+			for z in [-1.45, 1.4]:
+				var wheel := _add_cylinder("Monsterdäck", 0.68, 0.48, Vector3(x, 0.7, z), Color("#17191f"), van)
+				wheel.rotation.z = PI / 2.0
+
+	# Vide sitter på taket bredvid kanonen.
 	vide = _make_person("Vide", Color("#d83b36"), van, Vector3(0, 3.55, 0.85), true)
-	_add_box("Kanonmynning", Vector3(0.42, 0.42, 0.2), Vector3(0, 3.85, -1.9), Color("#171820"), 0.08, van)
 
 func _build_camera() -> void:
 	camera = Camera3D.new()
